@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Gift For Papa 🎁💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #08041a;
+    color: #f0e8ff;
+    overflow-x: hidden;
+    position: relative;
+  }
+  button { font-family: inherit; cursor: pointer; }
+
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(123, 47, 247, 0.35), transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(255, 59, 141, 0.3), transparent 45%),
+      radial-gradient(circle at 50% 50%, #120833 0%, #08041a 70%, #000 100%);
+  }
+
+  .particles {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .particle {
+    position: absolute; top: -40px;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ---- 12:00 AM INTRO ---- */
+  #intro {
+    position: fixed; inset: 0; z-index: 3000;
+    background: radial-gradient(ellipse at center, #0d1130 0%, #050816 70%, #000 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+    padding: 20px;
+  }
+  #intro.hide { opacity: 0; visibility: hidden; }
+
+  .clock {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(70px, 16vw, 160px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffe9a8, #f7c948, #ff9ab5, #b18cff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: clockShine 4s ease infinite;
+    filter: drop-shadow(0 0 30px rgba(247,201,72,0.6));
+    letter-spacing: 4px;
+  }
+  @keyframes clockShine {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .clock-sub {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(30px, 6vw, 54px);
+    color: #ffe9a8; margin-top: 10px;
+    text-shadow: 0 0 20px rgba(247,201,72,0.6);
+  }
+  .intro-text {
+    margin-top: 20px; font-size: 15px;
+    color: #b8b0e0; letter-spacing: 2px; line-height: 1.8;
+  }
+  .enter-btn {
+    margin-top: 34px; padding: 16px 42px;
+    border: none; border-radius: 50px;
+    background: linear-gradient(135deg, #7b2ff7, #b18cff, #ff6b9d);
+    background-size: 200% 200%; color: #fff;
+    font-weight: 700; font-size: 15px; letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 10px 34px rgba(123,47,247,0.6), 0 0 60px rgba(255,107,157,0.3);
+    transition: 0.35s;
+    animation: gradientMove 4s ease infinite;
+  }
+  .enter-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 16px 44px rgba(123,47,247,0.8);
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---- BIG GIFT BOX SCREEN ---- */
+  #giftScreen {
+    position: fixed; inset: 0; z-index: 2900;
+    background: radial-gradient(circle at center, #1c1045 0%, #08041a 75%, #000 100%);
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 20px;
+    transition: opacity 0.8s ease;
+  }
+  #giftScreen.active { display: flex; }
+
+  .gift-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(28px, 5vw, 48px);
+    color: #ffd89a;
+    text-shadow: 0 0 24px rgba(255, 216, 154, 0.7);
+    margin-bottom: 10px;
+  }
+  .gift-sub {
+    font-size: 14px; color: #c8b8ff;
+    letter-spacing: 2px; margin-bottom: 30px;
+  }
+
+  .gift-box {
+    position: relative;
+    width: 170px; height: 170px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    animation: giftFloat 2.5s ease-in-out infinite;
+  }
+  .gift-box:hover { transform: scale(1.08) rotate(-3deg); }
+  .gift-box:active { transform: scale(0.95); }
+  @keyframes giftFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .gift-lid {
+    position: absolute; top: 0; left: 5px;
+    width: 160px; height: 45px;
+    background: linear-gradient(135deg, #ff3b8d, #7b2ff7);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(255, 59, 141, 0.5);
+    transition: transform 0.7s cubic-bezier(.2,.8,.2,1);
+    z-index: 2;
+  }
+  .gift-lid::before {
+    content: "🎀"; position: absolute; top: -28px; left: 50%;
+    transform: translateX(-50%); font-size: 44px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+  }
+  .gift-base {
+    position: absolute; bottom: 0; left: 15px;
+    width: 140px; height: 125px;
+    background: linear-gradient(135deg, #7b2ff7, #ff3b8d);
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 12px 34px rgba(123, 47, 247, 0.6);
+  }
+  .gift-base::before {
+    content: ""; position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%); width: 22px; height: 100%;
+    background: rgba(255, 216, 154, 0.7);
+  }
+  .gift-box.open .gift-lid {
+    transform: translateY(-120px) rotate(-18deg);
+  }
+
+  /* ---- 3 2 1 COUNTDOWN ---- */
+  #countdown {
+    position: fixed; inset: 0; z-index: 2800;
+    background: radial-gradient(ellipse at center, #1c1045 0%, #08041a 75%, #000 100%);
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  #countdown.active { display: flex; }
+  .count-num {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(100px, 22vw, 220px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffe9a8, #ff9ab5, #b18cff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: countPop 0.8s ease infinite alternate, clockShine 3s linear infinite;
+    filter: drop-shadow(0 0 40px rgba(255,233,168,0.6));
+  }
+  @keyframes countPop {
+    from { transform: scale(0.9); }
+    to { transform: scale(1.08); }
+  }
+
+  /* ---- MAIN WEBSITE ---- */
+  #website { display: none; position: relative; z-index: 2; }
+
+  .hero {
+    min-height: 100vh; padding: 90px 8% 60px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; position: relative;
+  }
+  .hero-badge {
+    background: rgba(255, 216, 154, 0.12);
+    border: 1px solid rgba(255, 216, 154, 0.4);
+    color: #ffd89a;
+    font-weight: 600; font-size: 12px; letter-spacing: 3px;
+    padding: 8px 22px; border-radius: 30px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 24px rgba(255, 216, 154, 0.25);
+  }
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 8vw, 92px);
+    line-height: 1.08;
+    background: linear-gradient(135deg, #fff 0%, #ffd89a 45%, #ff9ab5 75%, #b18cff 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 24px rgba(255, 216, 154, 0.4));
+  }
+  .hero h1 span {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(56px, 12vw, 112px);
+    background: linear-gradient(90deg, #ffd89a, #ff9ab5, #b18cff, #ffd89a);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+    margin-top: 4px;
+  }
+  .hero p {
+    max-width: 620px; color: #c8b8ff;
+    line-height: 1.9; margin: 22px auto; font-size: 15px;
+  }
+  .scroll-down {
+    margin-top: 36px; font-size: 26px;
+    color: #ffd89a; animation: bounceDown 1.8s infinite; cursor: pointer;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(50px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .section { padding: 80px 8%; position: relative; text-align: center; }
+  .sec-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    background: linear-gradient(90deg, #fff, #ffd89a, #b18cff);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; margin-bottom: 8px;
+  }
+  .sec-sub {
+    color: #9b8fc0; font-size: 12px;
+    letter-spacing: 3px; margin-bottom: 14px;
+  }
+  .sec-line {
+    width: 100px; height: 3px;
+    margin: 0 auto 32px;
+    background: linear-gradient(90deg, transparent, #ffd89a, #b18cff, transparent);
+    border-radius: 3px;
+    box-shadow: 0 0 14px rgba(255, 216, 154, 0.5);
+  }
+
+  /* ---- 8 GIFT BOXES WITH PHOTOS ---- */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    perspective: 1200px;
+  }
+  .photo-gift {
+    position: relative;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 216, 154, 0.25);
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    min-height: 240px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .photo-gift:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 24px 60px rgba(255, 59, 141, 0.45);
+    border-color: #ffd89a;
+  }
+  .photo-gift .gift-emoji {
+    font-size: 62px;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+  }
+  .photo-gift .gift-number {
+    margin-top: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: #ffd89a;
+    letter-spacing: 1px;
+  }
+  .photo-gift.opened .gift-emoji,
+  .photo-gift.opened .gift-number {
+    display: none;
+  }
+  .photo-gift .gift-photo {
+    display: none;
+    width: 80%;
+    flex-direction: column;
+    align-items: center;
+    animation: popIn 0.6s ease;
+  }
+  .photo-gift.opened .gift-photo { display: flex; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .photo-gift .gift-photo img {
+    width: 80%; height: 160px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 216, 154, 0.5);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+  }
+  .photo-gift .gift-photo p {
+    margin-top: 10px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+    color: #ffd89a;
+    text-shadow: 0 0 12px rgba(255, 216, 154, 0.5);
+  }
+
+  .thought-box {
+    max-width: 700px; margin: 30px auto 0;
+    background: rgba(255, 216, 154, 0.06);
+    border: 2px dashed rgba(255, 216, 154, 0.35);
+    border-radius: 22px; padding: 28px 24px;
+    position: relative;
+  }
+  .thought-box::before {
+    content: "❝"; position: absolute; top: -8px; left: 18px;
+    font-family: 'Great Vibes', cursive; font-size: 60px; color: #ffd89a;
+  }
+  .thought-box::after {
+    content: "❞"; position: absolute; bottom: -22px; right: 18px;
+    font-family: 'Great Vibes', cursive; font-size: 60px; color: #ffd89a;
+  }
+  .thought-box p {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(24px, 3.6vw, 34px);
+    color: #fff; line-height: 1.5;
+  }
+  .thought-box small {
+    display: block; margin-top: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px; letter-spacing: 2px; color: #b18cff;
+  }
+
+  /* ---- LOVE METER ---- */
+  .love-meter-wrap {
+    max-width: 520px; margin: 0 auto;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 216, 154, 0.3);
+    border-radius: 24px; padding: 30px 26px;
+    box-shadow: 0 16px 44px rgba(0,0,0,0.45);
+  }
+  .love-meter-label {
+    font-family: 'Cinzel', serif; font-size: 18px;
+    color: #ffd89a; margin-bottom: 14px;
+  }
+  .love-meter-bar {
+    width: 100%; height: 22px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px; overflow: hidden;
+  }
+  .love-meter-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #ff3b8d, #b18cff, #ffd89a);
+    border-radius: 20px; transition: width 2s ease;
+    box-shadow: 0 0 18px rgba(255, 216, 154, 0.7);
+  }
+  .love-meter-value {
+    margin-top: 12px; font-family: 'Great Vibes', cursive;
+    font-size: 34px; color: #fff;
+  }
+
+  /* ---- CAKE CUTTING ---- */
+  .cake-panel {
+    max-width: 700px; margin: 0 auto;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 216, 154, 0.3);
+    border-radius: 28px; padding: 34px 24px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+  }
+  .cake-stage {
+    position: relative; width: min(100%, 400px);
+    height: 320px; margin: 16px auto;
+    user-select: none; touch-action: none;
+    overflow: hidden; border-radius: 22px;
+  }
+  .cake-half {
+    position: absolute; inset: 0;
+    transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+    background: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80') center/cover no-repeat;
+    filter: brightness(0.95) saturate(1.15);
+  }
+  .cake-half.left { clip-path: inset(0 50% 0 0); border-radius: 22px 0 0 22px; }
+  .cake-half.right { clip-path: inset(0 0 0 50%); border-radius: 0 22px 22px 0; }
+  .cake-stage.cut .cake-half.left { transform: translateX(-55px) rotate(-8deg); }
+  .cake-stage.cut .cake-half.right { transform: translateX(55px) rotate(8deg); }
+  .cut-line {
+    position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, transparent, #ffd89a, #fff, #ffd89a, transparent);
+    box-shadow: 0 0 18px #ffd89a;
+    pointer-events: none; opacity: .9; transition: opacity .4s;
+  }
+  .cake-stage.cut .cut-line { opacity: 0; }
+  .knife {
+    position: absolute; top: -12px; left: 50%;
+    transform: translateX(-50%) rotate(20deg);
+    font-size: 38px; pointer-events: none;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+    transition: transform .8s ease; z-index: 5;
+  }
+  .cake-stage.cut .knife { transform: translateX(-50%) translateY(300px) rotate(160deg); opacity: 0; }
+  #cutCanvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: 10; touch-action: none; cursor: crosshair;
+  }
+  .cake-stage.cut #cutCanvas { display: none; }
+  .cut-hint { color: #c8b8ff; font-size: 13px; line-height: 1.7; margin-top: 6px; }
+  .progress-outer {
+    width: min(90%, 280px); height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px; margin: 16px auto; overflow: hidden;
+  }
+  #progress {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #ffd89a, #ff9ab5, #b18cff);
+    border-radius: 20px; transition: width .1s;
+    box-shadow: 0 0 12px rgba(255, 216, 154, 0.8);
+  }
+  #cutMessage {
+    color: #ffd89a; font-weight: 700;
+    min-height: 26px; margin: 12px 0;
+  }
+  .btn-magic {
+    padding: 14px 32px; border: none; border-radius: 50px;
+    background: linear-gradient(135deg, #ff3b8d, #7b2ff7, #ffd89a);
+    background-size: 200% 200%; color: #fff;
+    font-weight: 700; font-size: 14px; letter-spacing: 1px;
+    box-shadow: 0 10px 30px rgba(255, 59, 141, 0.5);
+    transition: 0.35s;
+    animation: gradientMove 4s ease infinite;
+  }
+  .btn-magic:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 16px 44px rgba(255, 216, 154, 0.6);
+  }
+
+  /* ---- LETTER ---- */
+  .letter-box {
+    max-width: 760px; margin: 0 auto;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    border: 2px dashed rgba(255, 216, 154, 0.35);
+    border-radius: 26px; padding: 40px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .letter-content { display: none; margin-top: 24px; }
+  .letter-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px; color: #ffd89a; margin: 12px 0;
+    text-shadow: 0 0 20px rgba(255, 216, 154, 0.5);
+  }
+  .letter-content p {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(22px, 3.4vw, 32px);
+    line-height: 1.9; color: #f0e8ff;
+    text-align: left; padding: 0 10px;
+  }
+  .type-cursor {
+    display: inline-block; width: 3px; height: 1em;
+    background: #ffd89a; margin-left: 3px;
+    vertical-align: middle; border-radius: 2px;
+    animation: blink 0.8s infinite;
+  }
+  @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+  /* ---- FINAL ---- */
+  .final-box {
+    max-width: 800px; margin: 0 auto;
+    padding: 50px 28px; border-radius: 30px;
+    background: linear-gradient(135deg, rgba(255, 59, 141, 0.2), rgba(123, 47, 247, 0.25), rgba(255, 216, 154, 0.15));
+    border: 2px solid rgba(255, 216, 154, 0.4);
+    box-shadow: 0 26px 70px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  .final-box h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(26px, 5vw, 46px);
+    background: linear-gradient(90deg, #fff, #ffd89a, #b18cff);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; margin: 10px 0;
+  }
+
+  /* ---- FOOTER BANNER ---- */
+  .footer-banner {
+    background: linear-gradient(135deg, #3a1c71, #7b2ff7, #ff3b8d, #ffd89a);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+    color: #fff; text-align: center;
+    padding: 50px 24px; position: relative; overflow: hidden;
+    box-shadow: 0 -10px 50px rgba(123, 47, 247, 0.4);
+  }
+  .footer-banner::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.2) 2px, transparent 2px);
+    background-size: 42px 42px; opacity: .4; pointer-events: none;
+  }
+  .footer-banner h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    margin-bottom: 8px;
+  }
+  .footer-banner .love-line {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 6px 0;
+  }
+  .footer-banner p {
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 1.5px; margin-top: 8px;
+  }
+  .footer-banner .hearts {
+    font-size: 28px; letter-spacing: 12px;
+    margin-top: 14px; display: block;
+  }
+
+  #fireworks {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 900;
+  }
+
+  @media (max-width: 900px) {
+    .gift-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .hero { padding: 80px 6% 50px; }
+    .section { padding: 60px 6%; }
+    .cake-stage { height: 270px; }
+    .gift-box { width: 140px; height: 140px; }
+    .gift-lid { width: 130px; height: 38px; }
+    .gift-base { width: 115px; height: 100px; }
+    .photo-gift .gift-photo img { height: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="particles" id="particles"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- ============ 12:00 AM INTRO ============ -->
+<div id="intro">
+  <div class="clock">12:00</div>
+  <div class="clock-sub">AM</div>
+  <div class="intro-text">🌙 The moment has arrived...<br>Someone very special has a birthday today!</div>
+  <button class="enter-btn" onclick="openGiftScreen()">✨ Open Your Surprise ✨</button>
+</div>
+
+<!-- ============ BIG GIFT BOX SCREEN ============ -->
+<div id="giftScreen">
+  <div class="gift-title">A Special Gift Awaits...</div>
+  <div class="gift-sub">SOMETHING MADE WITH LOVE, JUST FOR YOU</div>
+  <div class="gift-box" id="giftBox">
+    <div class="gift-lid"></div>
+    <div class="gift-base"></div>
+  </div>
+  <div class="gift-hint">👆 Tap the Gift Box to Open</div>
+</div>
+
+<!-- ============ 3 2 1 COUNTDOWN ============ -->
+<div id="countdown">
+  <div class="count-num" id="countNum">3</div>
+</div>
+
+<!-- ============ MAIN WEBSITE ============ -->
+<div id="website">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">✦ A LITTLE SURPRISE FOR YOU ✦</div>
+    <h1>HAPPY BIRTHDAY <span>Dear Papa</span></h1>
+    <p>
+      This is not just a website — it is a small gift from our hearts to you.
+      Scroll down and discover all the love hidden inside. 💖
+    </p>
+    <div class="scroll-down" onclick="scrollToFirst()">⌄</div>
+  </section>
+
+  <!-- 8 GIFT BOXES WITH 8 PHOTOS -->
+  <section class="section reveal">
+    <h2 class="sec-title">Unbox Your Memories</h2>
+    <p class="sec-sub">TAP EACH GIFT BOX TO SEE THE PHOTO INSIDE</p>
+    <div class="sec-line"></div>
+    <div class="gift-grid" id="giftGrid">
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 1</span>
+        <div class="gift-photo">
+          <img src="papa.jpeg" alt="Memory 1">
+          <p>My First Hero</p>
+        </div>
+      </div>
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 2</span>
+        <div class="gift-photo">
+          <img src="ppapa.jpeg" alt="Memory 2">
+          <p>Best Dad Ever</p>
+        </div>
+      </div>
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 3</span>
+        <div class="gift-photo">
+          <img src="paapa.jpeg" alt="Memory 3">
+          <p>Forever Guide</p>
+        </div>
+      </div>
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 4</span>
+        <div class="gift-photo">
+          <img src="pappa.jpeg" alt="Memory 4">
+          <p>My Safe Place</p>
+        </div>
+      </div>
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 5</span>
+        <div class="gift-photo">
+          <img src="papaa.jpeg" alt="Memory 5">
+          <p>Always Smiling</p>
+        </div>
+      </div>
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 6</span>
+        <div class="gift-photo">
+          <img src="papapa.jpeg" alt="Memory 6">
+          <p>Best Friend</p>
+        </div>
+      </div>
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 7</span>
+        <div class="gift-photo">
+          <img src="cute.jpeg" alt="Memory 7">
+          <p>Our Superstar</p>
+        </div>
+      </div>
+      <div class="photo-gift" data-tilt>
+        <span class="gift-emoji">🎁</span>
+        <span class="gift-number">Gift 8</span>
+        <div class="gift-photo">
+          <img src="fmaily.jpeg" alt="Memory 8">
+          <p>Forever My Papa</p>
+        </div>
+      </div>
+    </div>
+    <div class="thought-box">
+      <p>Papa — My First Hero, My Forever Guide</p>
+      <small>— WITH ENDLESS LOVE, YOUR CHILD</small>
+    </div>
+  </section>
+
+  <!-- LOVE METER -->
+  <section class="section reveal">
+    <h2 class="sec-title">Papa's Love Level</h2>
+    <p class="sec-sub">HOW MUCH WE LOVE YOU</p>
+    <div class="sec-line"></div>
+    <div class="love-meter-wrap">
+      <div class="love-meter-label">💖 Love Meter</div>
+      <div class="love-meter-bar">
+        <div class="love-meter-fill" id="loveFill"></div>
+      </div>
+      <div class="love-meter-value" id="loveValue">0%</div>
+    </div>
+  </section>
+
+  <!-- CAKE CUTTING -->
+  <section class="section reveal">
+    <h2 class="sec-title">Cake Cutting Time</h2>
+    <p class="sec-sub">SWIPE DOWN THE GLOWING LINE</p>
+    <div class="sec-line"></div>
+    <div class="cake-panel">
+      <h3 style="font-family:'Cinzel',serif; color:#ffd89a; margin-bottom:10px;">🎂 Delicious Birthday Cake</h3>
+      <div class="cake-stage" id="cakeStage">
+        <div class="cake-half left"></div>
+        <div class="cake-half right"></div>
+        <div class="cut-line"></div>
+        <div class="knife">🔪</div>
+        <canvas id="cutCanvas"></canvas>
+      </div>
+      <p class="cut-hint" id="cutHelp">
+        Start from the top of the glowing line.<br>
+        Swipe your finger or mouse straight down to cut the cake!
+      </p>
+      <div class="progress-outer"><div id="progress"></div></div>
+      <div id="cutMessage">Waiting for the cake cutting... ✨</div>
+      <button class="btn-magic" id="resetButton" onclick="resetCake()" style="display:none; margin-top:10px;">🔄 Cut Again</button>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="section reveal">
+    <h2 class="sec-title">A Letter For Papa</h2>
+    <p class="sec-sub">WRITTEN WITH LOVE</p>
+    <div class="sec-line"></div>
+    <div class="letter-box">
+      <div style="font-size:60px;">💌</div>
+      <button class="btn-magic" onclick="openLetter()">Open Your Special Letter</button>
+      <div class="letter-content" id="letterContent">
+        <h2>Dear Papa...</h2>
+        <p id="letterText"></p>
+        <h2 id="letterSign" style="display:none;">Forever Your Family</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="section reveal">
+    <div class="final-box">
+      <div style="font-size:60px;">🎂</div>
+      <div class="script-name" style="font-size:52px; color:#ffd89a; text-shadow:0 0 20px rgba(255,216,154,0.6);">Happy Birthday</div>
+      <h2>DEAR PAPA — OUR KING</h2>
+      <p style="color:#d8c8ff; line-height:2; margin:20px 0;">
+        You are our pride, our happiness, and our forever hero.<br>
+        May your life be filled with beautiful moments and endless joy.
+      </p>
+      <button class="btn-magic" onclick="fireworks()">🎆 Final Celebration 🎆</button>
+    </div>
+  </section>
+
+  <!-- FOOTER BANNER -->
+  <div class="footer-banner">
+    <h2>HAPPY BIRTHDAY DEAR PAPA</h2>
+    <div class="love-line">Made With Infinite Love</div>
+    <p>🎉 ONE FAMILY • ONE LOVE • ONE HERO 🎉</p>
+    <span class="hearts">✨ 💖 ✨ 💖 ✨</span>
+  </div>
+
+</div>
+
+<script>
+/* ---- FLOATING PARTICLES ---- */
+(function(){
+  const box = document.getElementById("particles");
+  const emojis = ["🦋","✨","💖","🌸","⭐","💫"];
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = (14 + Math.random() * 18) + "px";
+    p.style.animationDuration = (10 + Math.random() * 14) + "s";
+    p.style.animationDelay = (Math.random() * 12) + "s";
+    box.appendChild(p);
+  }
+})();
+
+/* ---- 12:00 AM → OPEN GIFT SCREEN ---- */
+const intro = document.getElementById("intro");
+const giftScreen = document.getElementById("giftScreen");
+const countdown = document.getElementById("countdown");
+const countNum = document.getElementById("countNum");
+const giftBox = document.getElementById("giftBox");
+
+function openGiftScreen() {
+  intro.classList.add("hide");
+  giftScreen.classList.add("active");
+}
+
+/* ---- GIFT BOX CLICK → 3 2 1 COUNTDOWN ---- */
+giftBox.addEventListener("click", () => {
+  giftBox.classList.add("open");
+  setTimeout(startCountdown, 800);
+});
+
+function startCountdown() {
+  giftScreen.classList.remove("active");
+  countdown.classList.add("active");
+
+  let n = 3;
+  function tick() {
+    if (n > 0) {
+      countNum.textContent = n;
+      n--;
+      setTimeout(tick, 900);
+    } else {
+      countNum.textContent = "🎉";
+      setTimeout(showWebsite, 900);
+    }
+  }
+  tick();
+}
+
+function showWebsite() {
+  countdown.classList.remove("active");
+  document.getElementById("website").style.display = "block";
+  window.scrollTo(0, 0);
+  setTimeout(fireworks, 400);
+  setTimeout(setupCake, 200);
+  startLoveMeter();
+}
+
+function scrollToFirst() {
+  document.querySelector(".reveal").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---- REVEAL ON SCROLL ---- */
+const revealEls = document.querySelectorAll(".reveal");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      if (entry.target.querySelector("#loveFill")) startLoveMeter();
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+/* ---- LOVE METER ---- */
+let loveStarted = false;
+function startLoveMeter() {
+  if (loveStarted) return;
+  const fill = document.getElementById("loveFill");
+  const val = document.getElementById("loveValue");
+  if (!fill || !val) return;
+  loveStarted = true;
+  setTimeout(() => {
+    fill.style.width = "100%";
+    let pct = 0;
+    const interval = setInterval(() => {
+      pct += 2;
+      if (pct >= 100) {
+        clearInterval(interval);
+        val.textContent = "∞% — Endless Love";
+      } else {
+        val.textContent = pct + "%";
+      }
+    }, 40);
+  }, 300);
+}
+
+/* ---- 8 GIFT BOXES → OPEN PHOTO ---- */
+document.querySelectorAll(".photo-gift").forEach((gift) => {
+  gift.addEventListener("click", () => {
+    gift.classList.toggle("opened");
+    if (gift.classList.contains("opened")) {
+      fireworks();
+      const img = gift.querySelector("img");
+      if (img) {
+        // reset animation
+        const photoDiv = gift.querySelector(".gift-photo");
+        photoDiv.style.animation = "none";
+        void photoDiv.offsetWidth;
+        photoDiv.style.animation = "popIn 0.6s ease";
+      }
+    }
+  });
+});
+
+/* ---- 3D PHOTO TILT ---- */
+document.querySelectorAll("[data-tilt]").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const rotY = ((x - cx) / cx) * 8;
+    const rotX = -((y - cy) / cy) * 8;
+    card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.03)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0) rotateY(0) scale(1)";
+  });
+});
+
+/* ---- CAKE CUTTING ---- */
+const cakeStage = document.getElementById("cakeStage");
+const cutCanvas = document.getElementById("cutCanvas");
+const ctx = cutCanvas.getContext("2d");
+let drawing = false, cakeCut = false, lastPoint = null, progress = 0;
+
+function setupCake() {
+  const rect = cakeStage.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = window.devicePixelRatio || 1;
+  cutCanvas.width = rect.width * dpr;
+  cutCanvas.height = rect.height * dpr;
+  cutCanvas.style.width = rect.width + "px";
+  cutCanvas.style.height = rect.height + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawGuide();
+}
+
+function drawGuide() {
+  const w = cakeStage.clientWidth, h = cakeStage.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  ctx.beginPath();
+  ctx.setLineDash([6, 8]);
+  ctx.strokeStyle = "rgba(255,216,154,.9)";
+  ctx.lineWidth = 2;
+  ctx.moveTo(w/2, 10);
+  ctx.lineTo(w/2, h - 10);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.arc(w/2, 12, 6, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffd89a";
+  ctx.fill();
+}
+
+function getPoint(e) {
+  const rect = cutCanvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+cutCanvas.addEventListener("pointerdown", e => {
+  if (cakeCut) return;
+  const p = getPoint(e);
+  const w = cakeStage.clientWidth, h = cakeStage.clientHeight;
+  if (Math.abs(p.x - w/2) > 40) return;
+  if (p.y < 10 || p.y > h * 0.3) return;
+  drawing = true; progress = 0; lastPoint = p;
+  cutCanvas.setPointerCapture(e.pointerId);
+});
+
+cutCanvas.addEventListener("pointermove", e => {
+  if (!drawing || cakeCut) return;
+  const p = getPoint(e);
+  const w = cakeStage.clientWidth, h = cakeStage.clientHeight;
+  if (Math.abs(p.x - w/2) > 55) return;
+  if (p.y < lastPoint.y - 3) return;
+
+  ctx.beginPath();
+  ctx.moveTo(lastPoint.x, lastPoint.y);
+  ctx.lineTo(p.x, p.y);
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(255,216,154,.95)";
+  ctx.shadowColor = "#ffd89a";
+  ctx.shadowBlur = 16;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  progress = Math.max(0, Math.min(1, (p.y - 12) / (h - 24)));
+  document.getElementById("progress").style.width = (progress * 100) + "%";
+  lastPoint = p;
+  if (progress >= 0.96) cutCake();
+});
+
+function endCut() {
+  if (!drawing) return;
+  drawing = false;
+  if (!cakeCut) {
+    document.getElementById("cutMessage").textContent = "✨ Keep swiping down!";
+  }
+}
+cutCanvas.addEventListener("pointerup", endCut);
+cutCanvas.addEventListener("pointercancel", endCut);
+
+function cutCake() {
+  if (cakeCut) return;
+  cakeCut = true; drawing = false;
+  cakeStage.classList.add("cut");
+  document.getElementById("progress").style.width = "100%";
+  document.getElementById("cutHelp").textContent = "🎉 Wonderful! Cake is cut!";
+  document.getElementById("cutMessage").textContent = "🎂 HAPPY BIRTHDAY PAPA! 💖";
+  document.getElementById("resetButton").style.display = "inline-block";
+  fireworks();
+}
+
+function resetCake() {
+  cakeCut = false; drawing = false; progress = 0;
+  cakeStage.classList.remove("cut");
+  document.getElementById("progress").style.width = "0%";
+  document.getElementById("cutHelp").innerHTML =
+    "Start from the top of the glowing line.<br>Swipe your finger or mouse straight down to cut the cake!";
+  document.getElementById("cutMessage").textContent = "Waiting for the cake cutting... ✨";
+  document.getElementById("resetButton").style.display = "none";
+  setupCake();
+}
+
+/* ---- FIREWORKS ---- */
+let fwAnimation = null;
+function fireworks() {
+  const canvas = document.getElementById("fireworks");
+  const x = canvas.getContext("2d");
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  if (fwAnimation) cancelAnimationFrame(fwAnimation);
+
+  const colors = ["#ffd89a", "#ff9ab5", "#b18cff", "#ff3b8d", "#fff", "#7b2ff7"];
+  const rockets = [];
+
+  for (let i = 0; i < 6; i++) {
+    rockets.push({
+      x: Math.random() * canvas.width,
+      y: canvas.height,
+      targetY: Math.random() * canvas.height * 0.4 + 50,
+      vy: -(Math.random() * 3 + 5),
+      color: colors[Math.floor(Math.random() * colors.length)],
+      exploded: false
+    });
+  }
+
+  let particles = [];
+  let frames = 0;
+
+  function explode(r) {
+    for (let i = 0; i < 60; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 4 + 1;
+      particles.push({
+        x: r.x, y: r.targetY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: r.color,
+        life: 1,
+        size: Math.random() * 3 + 1.5
+      });
+    }
+  }
+
+  function animate() {
+    x.clearRect(0, 0, canvas.width, canvas.height);
+    rockets.forEach(r => {
+      if (!r.exploded) {
+        r.y += r.vy;
+        x.beginPath();
+        x.arc(r.x, r.y, 3, 0, Math.PI * 2);
+        x.fillStyle = r.color;
+        x.fill();
+        x.shadowColor = r.color;
+        x.shadowBlur = 15;
+        if (r.y <= r.targetY) {
+          r.exploded = true;
+          explode(r);
+        }
+      }
+    });
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.06;
+      p.life -= 0.012;
+      if (p.life > 0) {
+        x.globalAlpha = p.life;
+        x.beginPath();
+        x.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        x.fillStyle = p.color;
+        x.fill();
+        x.shadowColor = p.color;
+        x.shadowBlur = 10;
+      }
+    });
+    x.globalAlpha = 1;
+    x.shadowBlur = 0;
+
+    frames++;
+    if (frames < 180) fwAnimation = requestAnimationFrame(animate);
+    else { x.clearRect(0, 0, canvas.width, canvas.height); fwAnimation = null; }
+  }
+  animate();
+}
+
+/* ---- LETTER ---- */
+
+const letterMessage =
+  "Dear Papa, You are my first hero and my biggest inspiration. " +
+  "Thank you for always loving and supporting me. " +
+  "Your smile makes our family happy. " +
+  "May all your dreams come true. " +
+  "Happy Birthday Papa! Love you forever! ❤️";
+
+let letterTyped = false;
+function openLetter() {
+  if (letterTyped) return;
+  letterTyped = true;
+
+  const content = document.getElementById("letterContent");
+  const textEl = document.getElementById("letterText");
+  const signEl = document.getElementById("letterSign");
+  content.style.display = "block";
+  content.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  textEl.textContent = "";
+  let i = 0;
+  const cursor = document.createElement("span");
+  cursor.className = "type-cursor";
+  textEl.appendChild(cursor);
+
+  function type() {
+    if (i < letterMessage.length) {
+      cursor.remove();
+      textEl.textContent += letterMessage.charAt(i);
+      textEl.appendChild(cursor);
+      i++;
+      setTimeout(type, 40);
+    } else {
+      cursor.remove();
+      signEl.style.display = "block";
+      fireworks();
+    }
+  }
+  setTimeout(type, 350);
+}
+
+window.addEventListener("load", () => {});
+window.addEventListener("resize", () => {
+  const c = document.getElementById("fireworks");
+  c.width = innerWidth; c.height = innerHeight;
+});
+</script>
+</body>
+</html>
